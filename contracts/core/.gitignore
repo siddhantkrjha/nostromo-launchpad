@@ -1,0 +1,15 @@
+# Python
+**/__pycache__/
+**/*.pyc
+.venv/
+backend/.venv/
+src/.venv/
+
+# Node
+frontend/node_modules/
+.next/
+.vercel/
+
+# OS/Editor
+.DS_Store
+.env

@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Launchpad Core Event Specs",
+  "type": "object",
+  "definitions": {
+    "baseEvent": {
+      "type": "object",
+      "properties": {
+        "event_type": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "actor": { "type": "string" },
+        "payload": { "type": "object" }
+      },
+      "required": ["event_type","timestamp","actor"]
+    }
+  },
+  "properties": {
+    "events": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/baseEvent" }
+    }
+  }
+}

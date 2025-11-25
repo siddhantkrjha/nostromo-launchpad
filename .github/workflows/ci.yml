@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Backend unit tests
+        run: |
+          cd backend
+          python -m venv .venv
+          source .venv/bin/activate
+          pip install -r requirements.txt
+          # basic import test and health route without spinning server
+          python - << 'PY'
+          import importlib; import sys
+          m = importlib.import_module('app.main')
+          print('Loaded:', m.app.title)
+          PY
+
+      - name: Run contract reference-model tests
+        run: |
+          cd contracts/core
+          python3 -m venv .venv
+          source .venv/bin/activate
+          pip install pytest
+          pytest -q
+          cd ../factory
+          python3 -m venv .venv
+          source .venv/bin/activate
+          pip install pytest
+          pytest -q

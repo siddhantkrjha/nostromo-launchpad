@@ -1,0 +1,7 @@
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Deploying : deploy_request
+    Deploying --> ActiveInstance : deploy_success
+    Deploying --> Failed : deploy_failed
+    ActiveInstance --> Decommissioned : decommission
+    Decommissioned --> [*]
